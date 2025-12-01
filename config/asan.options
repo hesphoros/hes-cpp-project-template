@@ -1,0 +1,32 @@
+# Sanitizer configuration for Address Sanitizer (ASan)
+# Set this as ASAN_OPTIONS environment variable
+
+# Halt on first error
+halt_on_error=1
+
+# Print full stack trace
+print_stacktrace=1
+
+# Detect stack use after return
+detect_stack_use_after_return=1
+
+# Detect memory leaks (for LeakSanitizer integration)
+detect_leaks=1
+
+# Check for initialization order issues
+check_initialization_order=1
+
+# Detect ODR violations
+detect_odr_violation=2
+
+# Strict string checks
+strict_string_checks=1
+
+# Additional memory checks
+alloc_dealloc_mismatch=1
+
+# Verbosity
+verbosity=0
+
+# Report output
+log_path=asan.log

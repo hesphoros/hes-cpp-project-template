@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: project-name
+    restart: unless-stopped
+    volumes:
+      - ../data:/app/data
+    networks:
+      - app-network
+
+  # Development container with full build environment
+  dev:
+    image: ubuntu:22.04
+    container_name: project-name-dev
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace
+    command: sleep infinity
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

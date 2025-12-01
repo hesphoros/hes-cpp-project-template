@@ -1,0 +1,15 @@
+# Conan package file (alternative to vcpkg)
+
+[requires]
+# Add your dependencies here
+# fmt/10.1.1
+# spdlog/1.12.0
+
+[generators]
+CMakeDeps
+CMakeToolchain
+
+[options]
+
+[layout]
+cmake_layout

@@ -1,0 +1,18 @@
+{
+    "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+    "name": "project-name",
+    "version": "1.0.0",
+    "description": "A brief description of the project",
+    "homepage": "https://github.com/username/repo-name",
+    "license": "MIT",
+    "dependencies": [
+    ],
+    "features": {
+        "tests": {
+            "description": "Build tests",
+            "dependencies": [
+                "gtest"
+            ]
+        }
+    }
+}

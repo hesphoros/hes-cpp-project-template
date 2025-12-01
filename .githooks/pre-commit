@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Pre-commit hook for code quality checks
+
+echo "Running pre-commit checks..."
+
+# Check for clang-format
+if command -v clang-format &> /dev/null; then
+    echo "Checking code formatting..."
+
+    # Get staged C++ files
+    STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(cpp|c|h|hpp)$')
+
+    if [ -n "$STAGED_FILES" ]; then
+        for file in $STAGED_FILES; do
+            if [ -f "$file" ]; then
+                clang-format --dry-run --Werror "$file"
+                if [ $? -ne 0 ]; then
+                    echo "❌ Format check failed for: $file"
+                    echo "Run: clang-format -i $file"
+                    exit 1
+                fi
+            fi
+        done
+        echo "✅ Format check passed"
+    fi
+else
+    echo "⚠️ clang-format not found, skipping format check"
+fi
+
+# Check for trailing whitespace
+echo "Checking for trailing whitespace..."
+if git diff --cached --check; then
+    echo "✅ Whitespace check passed"
+else
+    echo "❌ Whitespace check failed"
+    exit 1
+fi
+
+echo "✅ All pre-commit checks passed!"
+exit 0

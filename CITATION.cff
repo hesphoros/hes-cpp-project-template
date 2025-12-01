@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Project Name"
+version: 1.0.0
+date-released: 2025-01-01
+url: "https://github.com/username/repo-name"
+authors:
+  - family-names: "Lastname"
+    given-names: "Firstname"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+license: MIT
+repository-code: "https://github.com/username/repo-name"
+keywords:
+  - cpp
+  - library
+abstract: "A brief description of the project."
